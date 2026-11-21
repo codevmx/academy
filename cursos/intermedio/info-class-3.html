@@ -1,0 +1,1092 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        font:
+          14px -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: #fff;
+        color: #000;
+      }
+      img {
+        max-width: 100%;
+      }
+      [hidden]:not([hidden="until-found" i]) {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!doctype html>
+    <html lang="es">
+      <head>
+        <meta charset="UTF-8" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <title>Intermedio · Clase 3: Presentaciones Efectivas</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+          rel="stylesheet"
+        />
+        <style>
+          :root {
+            --bg: #0a0a0a;
+            --panel: #131313;
+            --text: #f2f2f2;
+            --muted: #a6a6a6;
+            --accent: #f59e0b;
+            --accent-soft: rgba(245, 158, 11, 0.13);
+            --border: #262626;
+            --warn: #f43f5e;
+            --warn-soft: rgba(244, 63, 94, 0.1);
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+          }
+          html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+          }
+          * {
+            box-sizing: inherit;
+          }
+          html,
+          body {
+            height: 100%;
+            margin: 0;
+          }
+          body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Space Grotesk", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+          }
+          .mono {
+            font-family: "JetBrains Mono", monospace;
+          }
+          .deck {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .slide {
+            display: none;
+            width: min(1000px, 94vw);
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 1.8rem clamp(1.1rem, 4vw, 2.8rem);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: var(--panel);
+          }
+          .slide.active {
+            display: block;
+            animation: fade 0.25s ease;
+          }
+          @keyframes fade {
+            from {
+              opacity: 0;
+              transform: translateY(6px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+          .tag {
+            color: var(--accent);
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 0 0 0.5rem;
+          }
+          h1 {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            margin: 0.2rem 0 0.6rem;
+            line-height: 1.15;
+          }
+          h2 {
+            font-size: clamp(1.25rem, 3vw, 1.7rem);
+            margin: 0 0 0.7rem;
+            color: var(--accent);
+          }
+          p {
+            line-height: 1.55;
+            font-size: 1rem;
+            margin: 0.45rem 0;
+          }
+          .muted {
+            color: var(--muted);
+          }
+          ul,
+          ol {
+            padding-left: 1.2rem;
+            margin: 0.4rem 0;
+          }
+          li {
+            margin: 0.3rem 0;
+            line-height: 1.5;
+            font-size: 0.98rem;
+          }
+          .cols {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 1.2rem;
+            margin-top: 0.8rem;
+          }
+          @media (max-width: 700px) {
+            .cols {
+              grid-template-columns: 1fr;
+            }
+          }
+          .box {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+          }
+          .box h3 {
+            margin: 0 0 0.4rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-family: "JetBrains Mono", monospace;
+            color: var(--accent);
+          }
+          .practice {
+            border: 1px dashed var(--accent);
+            background: var(--accent-soft);
+          }
+          .warn {
+            border-color: var(--warn);
+            background: var(--warn-soft);
+          }
+          .warn h3 {
+            color: var(--warn);
+          }
+          .ruta {
+            display: inline-block;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.82rem;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            border-radius: 6px;
+            padding: 0.1rem 0.5rem;
+            margin: 0.15rem 0.1rem;
+            background: var(--accent-soft);
+          }
+          .key {
+            font-family: "JetBrains Mono", monospace;
+            border: 1px solid var(--muted);
+            color: var(--text);
+            border-radius: 5px;
+            padding: 0.02rem 0.38rem;
+            font-size: 0.82rem;
+            background: #ffffff0d;
+          }
+          .fx {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border-radius: 5px;
+            padding: 0.05rem 0.4rem;
+          }
+          .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+            margin-top: 0.7rem;
+          }
+          @media (max-width: 600px) {
+            .grid {
+              grid-template-columns: 1fr;
+            }
+          }
+          .bracket {
+            color: var(--accent);
+            font-family: "JetBrains Mono", monospace;
+          }
+          .title-slide {
+            text-align: center;
+          }
+          .title-slide .bracket {
+            font-size: 2.5rem;
+          }
+          .vs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+            margin-top: 0.7rem;
+          }
+          @media (max-width: 600px) {
+            .vs {
+              grid-template-columns: 1fr;
+            }
+          }
+          .vs .no {
+            border: 1px solid var(--warn);
+            background: var(--warn-soft);
+            border-radius: 12px;
+            padding: 0.7rem 1rem;
+          }
+          .vs .si {
+            border: 1px solid var(--accent);
+            background: var(--accent-soft);
+            border-radius: 12px;
+            padding: 0.7rem 1rem;
+          }
+          .vs h3 {
+            margin: 0 0 0.3rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-family: "JetBrains Mono", monospace;
+          }
+          .vs .no h3 {
+            color: var(--warn);
+          }
+          .vs .si h3 {
+            color: var(--accent);
+          }
+          .vs p {
+            margin: 0;
+            font-size: 0.95rem;
+          }
+          .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-items: center;
+            margin: 0.6rem 0;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.82rem;
+          }
+          .flow span {
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            padding: 0.2rem 0.6rem;
+            background: var(--accent-soft);
+          }
+          .flow i {
+            color: var(--muted);
+            font-style: normal;
+          }
+          nav {
+            position: fixed;
+            bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+          }
+          button {
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.55rem 1.1rem;
+            font-family: inherit;
+            cursor: pointer;
+            font-size: 0.9rem;
+          }
+          button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+          }
+          .dots {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 220px;
+          }
+          .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--border);
+          }
+          .dot.on {
+            background: var(--accent);
+          }
+          .counter {
+            position: fixed;
+            top: calc(1rem + env(safe-area-inset-top, 0px));
+            right: 1.2rem;
+            color: var(--muted);
+            font-size: 0.8rem;
+            font-family: "JetBrains Mono", monospace;
+          }
+          @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]) {
+              --bg: #f6f5f2;
+              --panel: #ffffff;
+              --text: #161616;
+              --muted: #5b5b5b;
+              --border: #e3e1dc;
+              --accent: #b45309;
+              --accent-soft: rgba(245, 158, 11, 0.12);
+              --warn-soft: rgba(244, 63, 94, 0.07);
+            }
+            .key {
+              background: #0000000a;
+              border-color: #999;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="counter">
+          <span id="cur">1</span> / <span id="tot">12</span>
+        </div>
+        <div class="deck">
+          <section class="slide active title-slide">
+            <div class="bracket">{ }</div>
+            <p class="tag mono">
+              Exploradores Digitales · Nivel Intermedio · Aplicar
+            </p>
+            <h1>Presentaciones Efectivas</h1>
+            <p class="muted">
+              Clase 3 — De hacer diapositivas a comunicar una idea con claridad
+            </p>
+            <p class="muted mono" style="font-size: 0.85rem">
+              Aplica en PowerPoint, Google Slides y herramientas similares
+            </p>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Tema 1</p>
+            <h2>Estructura de una presentación</h2>
+            <p>
+              Una buena presentación
+              <b>se planea antes de abrir el programa</b>. Primero se define qué
+              se quiere lograr; después se diseña.
+            </p>
+            <div class="flow">
+              <span>Objetivo</span><i>→</i><span>Audiencia</span><i>→</i
+              ><span>Mensaje central</span><i>→</i><span>Esquema</span><i>→</i
+              ><span>Diapositivas</span>
+            </div>
+            <div class="cols">
+              <div class="box">
+                <h3>Conceptos clave</h3>
+                <ul>
+                  <li>
+                    <b>Objetivo:</b> ¿qué debe pensar, saber o hacer la
+                    audiencia al terminar?
+                  </li>
+                  <li>
+                    <b>Mensaje central:</b> una frase que resuma la
+                    presentación.
+                  </li>
+                  <li>
+                    <b>Estructura básica:</b> apertura (gancho) → desarrollo (2
+                    a 4 ideas) → cierre (conclusión y siguiente paso).
+                  </li>
+                  <li><b>Una idea por diapositiva.</b></li>
+                  <li>
+                    <b>Storyboard:</b> boceto en papel o en la vista
+                    Clasificador antes de diseñar.
+                  </li>
+                  <li>
+                    <b>Duración:</b> calcula entre 1 y 2 minutos por
+                    diapositiva.
+                  </li>
+                </ul>
+              </div>
+              <div class="box practice">
+                <h3>Práctica</h3>
+                <ol>
+                  <li>
+                    Escribe en una línea el mensaje central de un tema que
+                    conozcas.
+                  </li>
+                  <li>Lista 3 ideas de apoyo y ordénalas.</li>
+                  <li>
+                    Crea una diapositiva por idea usando
+                    <span class="ruta"
+                      >Vista → Clasificador de diapositivas</span
+                    >
+                    para ver el flujo.
+                  </li>
+                  <li>Añade portada y cierre con el siguiente paso.</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Tema 2</p>
+            <h2>Diseño de diapositivas</h2>
+            <p>
+              El diseño profesional es <b>consistente</b>. Se logra definiéndolo
+              una vez en el <b>patrón de diapositivas</b>, no ajustando cada
+              diapositiva a mano.
+            </p>
+            <div class="cols">
+              <div class="box">
+                <h3>Conceptos clave</h3>
+                <ul>
+                  <li>
+                    <b>Patrón de diapositivas:</b> controla fuentes, colores,
+                    logotipo y posición de elementos en todas las diapositivas.
+                  </li>
+                  <li>
+                    <b>Diseños (layouts):</b> portada, título y contenido, dos
+                    columnas, solo título.
+                  </li>
+                  <li>
+                    <b>Paleta de colores:</b> 1 color principal, 1 de apoyo y
+                    neutros; usa el color para guiar la atención.
+                  </li>
+                  <li>
+                    <b>Espacio en blanco:</b> aire alrededor de los elementos
+                    mejora la lectura.
+                  </li>
+                  <li>
+                    <b>Alineación y cuadrícula:</b> usa guías y herramientas de
+                    alinear.
+                  </li>
+                  <li><b>Contraste</b> suficiente entre texto y fondo.</li>
+                </ul>
+              </div>
+              <div class="box practice">
+                <h3>Práctica</h3>
+                <ol>
+                  <li>
+                    <span class="ruta">Vista → Patrón de diapositivas</span>.
+                  </li>
+                  <li>
+                    Define la fuente de títulos y de texto, y los colores del
+                    tema.
+                  </li>
+                  <li>Coloca el logotipo una sola vez en el patrón.</li>
+                  <li>
+                    Cierra el patrón y comprueba que todas las diapositivas se
+                    actualizaron.
+                  </li>
+                  <li>
+                    Cambia el diseño de una diapositiva con
+                    <span class="ruta">Inicio → Diseño</span> en vez de mover
+                    cajas a mano.
+                  </li>
+                </ol>
+              </div>
+            </div>
+            <div class="box warn" style="margin-top: 0.8rem">
+              <h3>Error común</h3>
+              <p style="margin: 0">
+                Cambiar el estilo de cada diapositiva por separado: el resultado
+                es inconsistente y cualquier ajuste requiere repetir todo.
+              </p>
+            </div>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Tema 3</p>
+            <h2>Texto</h2>
+            <p>
+              La diapositiva <b>acompaña</b> al orador, no lo sustituye. Si la
+              audiencia lee, deja de escuchar.
+            </p>
+            <div class="vs">
+              <div class="no">
+                <h3>Evitar</h3>
+                <p>
+                  Párrafos completos, viñetas de varios renglones, letra pequeña
+                  y todo en mayúsculas.
+                </p>
+              </div>
+              <div class="si">
+                <h3>Preferir</h3>
+                <p>
+                  Frases cortas, palabras clave, título que exprese la
+                  conclusión y mucho espacio.
+                </p>
+              </div>
+            </div>
+            <div class="cols">
+              <div class="box">
+                <h3>Conceptos clave</h3>
+                <ul>
+                  <li>
+                    <b>Jerarquía:</b> título grande, subtítulo mediano, cuerpo
+                    más pequeño.
+                  </li>
+                  <li>
+                    <b>Tamaño mínimo:</b> 24 pt en el cuerpo; 32 pt o más en
+                    títulos.
+                  </li>
+                  <li>
+                    <b>Máximo 2 familias de fuente;</b> tipografías sin adornos
+                    para proyectar.
+                  </li>
+                  <li>
+                    <b>Pocas líneas:</b> unas 6 por diapositiva, con 6 a 8
+                    palabras por línea como referencia.
+                  </li>
+                  <li>
+                    <b>Títulos que informan:</b> "Las ventas subieron 20%" en
+                    lugar de "Ventas".
+                  </li>
+                </ul>
+              </div>
+              <div class="box practice">
+                <h3>Práctica: reescribir</h3>
+                <p>Toma esta diapositiva y redúcela:</p>
+                <p class="muted" style="font-size: 0.9rem">
+                  <i
+                    >"El ahorro es muy importante porque nos permite enfrentar
+                    imprevistos, cumplir metas a largo plazo y tener
+                    tranquilidad financiera en cualquier etapa de la vida."</i
+                  >
+                </p>
+                <p>
+                  Resultado: título <b>"Ahorrar da tranquilidad"</b> y tres
+                  puntos: <b>Imprevistos · Metas · Estabilidad</b>. El resto lo
+                  explicas hablando.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Tema 4</p>
+            <h2>Imágenes</h2>
+            <p>
+              Una imagen vale cuando <b>explica o emociona</b>. Si solo rellena,
+              quítala.
+            </p>
+            <div class="cols">
+              <div class="box">
+                <h3>Conceptos clave</h3>
+                <ul>
+                  <li>
+                    <b>Calidad:</b> usa imágenes nítidas; evita estirarlas (se
+                    deforman y pixelan).
+                  </li>
+                  <li>
+                    <b>Mantén la proporción:</b> arrastra desde las esquinas.
+                  </li>
+                  <li>
+                    <b>Recortar</b> para enfocar lo importante, incluso a
+                    pantalla completa.
+                  </li>
+                  <li>
+                    <b>Eliminar fondo</b> para integrar objetos al diseño.
+                  </li>
+                  <li>
+                    <b>Coherencia de estilo:</b> fotos con fotos, íconos del
+                    mismo estilo.
+                  </li>
+                  <li>
+                    <b>Legibilidad sobre imagen:</b> agrega una capa
+                    semitransparente detrás del texto.
+                  </li>
+                  <li>
+                    <b>Derechos de autor:</b> usa imágenes propias o con
+                    licencia (por ejemplo, Creative Commons) y cita la fuente.
+                  </li>
+                </ul>
+              </div>
+              <div class="box practice">
+                <h3>Práctica</h3>
+                <ol>
+                  <li>
+                    Inserta una foto de alta resolución y recórtala con
+                    <span class="ruta">Formato de imagen → Recortar</span>.
+                  </li>
+                  <li>
+                    Colócala a pantalla completa y agrega un rectángulo negro
+                    con 50% de transparencia.
+                  </li>
+                  <li>
+                    Escribe encima una frase corta en blanco y comprueba que se
+                    lee.
+                  </li>
+                  <li>
+                    Agrega la fuente de la imagen en letra pequeña al pie.
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Tema 5</p>
+            <h2>Gráficos</h2>
+            <p>
+              Un gráfico en una presentación debe
+              <b>mostrar una sola conclusión</b>, visible en tres segundos. A
+              diferencia de uno de análisis, aquí se simplifica.
+            </p>
+            <div class="cols">
+              <div class="box">
+                <h3>Conceptos clave</h3>
+                <ul>
+                  <li>
+                    <b>Elige el tipo según el mensaje:</b> columnas para
+                    comparar, líneas para tendencias, circular solo para pocas
+                    partes.
+                  </li>
+                  <li>
+                    <b>Limpia:</b> quita líneas de cuadrícula, bordes y leyendas
+                    innecesarias.
+                  </li>
+                  <li>
+                    <b>Resalta lo importante:</b> una barra en color de acento y
+                    el resto en gris.
+                  </li>
+                  <li>
+                    <b>Título que da la conclusión</b> y etiquetas de datos
+                    directas.
+                  </li>
+                  <li>
+                    <b>Un gráfico por diapositiva,</b> con letra legible a
+                    distancia.
+                  </li>
+                </ul>
+              </div>
+              <div class="box practice">
+                <h3>Práctica</h3>
+                <ol>
+                  <li>
+                    <span class="ruta">Insertar → Gráfico → Columnas</span> con
+                    4 meses de ventas.
+                  </li>
+                  <li>
+                    Pinta en gris todas las columnas menos la del mejor mes
+                    (color de acento).
+                  </li>
+                  <li>
+                    Elimina cuadrícula y leyenda; agrega etiquetas de datos.
+                  </li>
+                  <li>Título: <b>"Marzo fue el mejor mes"</b>.</li>
+                </ol>
+                <p class="muted">
+                  Puedes pegar un gráfico de Excel como imagen o vinculado.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Tema 6</p>
+            <h2>Tablas</h2>
+            <p>
+              Las tablas son difíciles de leer proyectadas. Úsalas solo cuando
+              la audiencia <b>necesite comparar valores exactos</b>, y reduce su
+              contenido al mínimo.
+            </p>
+            <div class="cols">
+              <div class="box">
+                <h3>Conceptos clave</h3>
+                <ul>
+                  <li>
+                    <b>Máximo 3–4 columnas y 5–6 filas</b> por diapositiva; si
+                    hay más, ve al anexo.
+                  </li>
+                  <li>
+                    <b>Letra grande</b> (mínimo 18–20 pt dentro de la tabla).
+                  </li>
+                  <li>
+                    <b>Sin bordes pesados:</b> usa filas alternadas o líneas
+                    finas.
+                  </li>
+                  <li>
+                    <b>Resalta la fila o celda clave</b> con color y deja el
+                    resto neutro.
+                  </li>
+                  <li>
+                    <b>Alinea números a la derecha</b> y usa el mismo formato en
+                    toda la columna.
+                  </li>
+                  <li>
+                    <b>Alternativa:</b> si lo que importa es la tendencia,
+                    cambia la tabla por un gráfico.
+                  </li>
+                </ul>
+              </div>
+              <div class="box practice">
+                <h3>Práctica</h3>
+                <ol>
+                  <li>
+                    <span class="ruta">Insertar → Tabla</span> de 3 columnas y 4
+                    filas (planes, precio, beneficio).
+                  </li>
+                  <li>Aplica un estilo ligero y aumenta la letra.</li>
+                  <li>Resalta la opción recomendada con el color de acento.</li>
+                  <li>Pregúntate: ¿un gráfico lo diría más rápido?</li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Tema 7</p>
+            <h2>Multimedia</h2>
+            <p>
+              El audio y el video aportan variedad y evidencia, pero también son
+              la causa más común de fallas durante una presentación.
+              <b>Prepáralos con anticipación.</b>
+            </p>
+            <div class="cols">
+              <div class="box">
+                <h3>Conceptos clave</h3>
+                <ul>
+                  <li>
+                    <b>Incrustado o vinculado:</b> incrustar guarda el archivo
+                    dentro de la presentación (más pesada, más segura); vincular
+                    depende de la ruta del archivo.
+                  </li>
+                  <li>
+                    <b>Videos cortos:</b> recorta a lo esencial (30–90 segundos)
+                    con las opciones de recorte.
+                  </li>
+                  <li>
+                    <b>Reproducción:</b> define si inicia al clic o
+                    automáticamente.
+                  </li>
+                  <li>
+                    <b>Audio de fondo con cuidado:</b> no debe competir con tu
+                    voz.
+                  </li>
+                  <li>
+                    <b>Accesibilidad:</b> agrega subtítulos o resume lo que dice
+                    el video.
+                  </li>
+                  <li>
+                    <b>Plan B:</b> lleva los archivos originales junto con la
+                    presentación.
+                  </li>
+                </ul>
+              </div>
+              <div class="box practice">
+                <h3>Práctica</h3>
+                <ol>
+                  <li>
+                    <span class="ruta">Insertar → Video</span> (un clip corto de
+                    tu equipo).
+                  </li>
+                  <li>
+                    En <span class="ruta">Reproducción</span> recorta el inicio
+                    y el final.
+                  </li>
+                  <li>Configura: <b>Iniciar: al hacer clic</b>.</li>
+                  <li>
+                    Prueba en modo presentación (<span class="key">F5</span>) y
+                    verifica el sonido.
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Tema 8</p>
+            <h2>Animaciones y transiciones</h2>
+            <p>
+              El movimiento debe tener un <b>propósito</b>: dirigir la atención
+              o mostrar un proceso. Si distrae, sobra.
+            </p>
+            <div class="vs">
+              <div class="si">
+                <h3>Transiciones</h3>
+                <p>
+                  El efecto al <b>cambiar de diapositiva</b>. Usa una sola,
+                  sobria (Desvanecer, Empujar, Transformación/Morph) en toda la
+                  presentación.
+                </p>
+              </div>
+              <div class="si">
+                <h3>Animaciones</h3>
+                <p>
+                  El efecto sobre <b>elementos</b> de una diapositiva (entrada,
+                  énfasis, salida). Úsalas para revelar ideas poco a poco.
+                </p>
+              </div>
+            </div>
+            <div class="cols">
+              <div class="box">
+                <h3>Conceptos clave</h3>
+                <ul>
+                  <li>
+                    <b>Revelar progresivamente</b> los puntos para que la
+                    audiencia no lea por adelantado.
+                  </li>
+                  <li>
+                    <b>Efectos discretos:</b> Aparecer o Desvanecer; evita
+                    rebotes y giros.
+                  </li>
+                  <li><b>Duración corta</b> (0.3–0.7 s) y consistente.</li>
+                  <li>
+                    <b>Panel de animación:</b> permite ordenar y ajustar
+                    tiempos.
+                  </li>
+                  <li>
+                    <b>Transformación (Morph):</b> mueve objetos entre dos
+                    diapositivas con suavidad.
+                  </li>
+                </ul>
+              </div>
+              <div class="box practice">
+                <h3>Práctica</h3>
+                <ol>
+                  <li>
+                    <span class="ruta">Transiciones → Desvanecer</span> y
+                    <b>Aplicar a todas</b>.
+                  </li>
+                  <li>
+                    En una lista de 3 puntos:
+                    <span class="ruta"
+                      >Animaciones → Aparecer → Al hacer clic</span
+                    >.
+                  </li>
+                  <li>
+                    Abre el <span class="ruta">Panel de animación</span> y
+                    verifica el orden.
+                  </li>
+                  <li>
+                    Prueba con <span class="key">F5</span> y quita lo que no
+                    ayude.
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Tema 9</p>
+            <h2>Narrativa visual</h2>
+            <p>
+              Las personas recuerdan <b>historias</b>, no listas de datos. La
+              narrativa visual es la forma de contar una idea con orden, ritmo y
+              coherencia entre lo que se dice y lo que se ve.
+            </p>
+            <div class="flow">
+              <span>Contexto</span><i>→</i><span>Problema</span><i>→</i
+              ><span>Solución</span><i>→</i><span>Resultado</span><i>→</i
+              ><span>Llamado a la acción</span>
+            </div>
+            <div class="cols">
+              <div class="box">
+                <h3>Conceptos clave</h3>
+                <ul>
+                  <li>
+                    <b>Arco narrativo:</b> la audiencia debe sentir progreso, no
+                    una lista de temas.
+                  </li>
+                  <li>
+                    <b>Jerarquía visual:</b> lo más importante es lo más grande,
+                    contrastante o central.
+                  </li>
+                  <li>
+                    <b>Una idea, una imagen:</b> el elemento visual refuerza el
+                    mensaje.
+                  </li>
+                  <li>
+                    <b>Ritmo:</b> alterna diapositivas densas con otras muy
+                    simples; usa separadores de sección.
+                  </li>
+                  <li>
+                    <b>Antes → después:</b> la comparación es una de las formas
+                    más claras de mostrar un cambio.
+                  </li>
+                  <li>
+                    <b>Coherencia:</b> los mismos colores y estilo de principio
+                    a fin.
+                  </li>
+                </ul>
+              </div>
+              <div class="box practice">
+                <h3>Práctica</h3>
+                <ol>
+                  <li>
+                    Elige un proyecto real o imaginario (un negocio, una mejora
+                    escolar).
+                  </li>
+                  <li>
+                    Redáctalo en 5 frases: contexto, problema, solución,
+                    resultado, llamado.
+                  </li>
+                  <li>
+                    Haz una diapositiva por frase con un dato o imagen que la
+                    respalde.
+                  </li>
+                  <li>
+                    Pide a alguien que vea solo los títulos: ¿entiende la
+                    historia?
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Tema 10</p>
+            <h2>Presentación frente a público</h2>
+            <p>
+              La presentación se ve en la pantalla, pero
+              <b>se convence con la voz y la presencia</b>. La preparación
+              técnica y el ensayo dan seguridad.
+            </p>
+            <div class="cols">
+              <div class="box">
+                <h3>Antes</h3>
+                <ul>
+                  <li><b>Ensaya en voz alta</b> y cronometra el tiempo.</li>
+                  <li>
+                    <b>Notas del orador:</b> guion breve, no texto para leer.
+                  </li>
+                  <li>
+                    <b>Prueba el equipo:</b> proyector, resolución, sonido,
+                    adaptadores.
+                  </li>
+                  <li>
+                    <b>Plan B:</b> copia en PDF y en memoria USB o en la nube.
+                  </li>
+                </ul>
+                <h3 style="margin-top: 0.6rem">Durante</h3>
+                <ul>
+                  <li>Mira al público, no a la pantalla.</li>
+                  <li>Habla despacio y haz pausas tras las ideas clave.</li>
+                  <li>Reserva tiempo para preguntas.</li>
+                </ul>
+              </div>
+              <div class="box practice">
+                <h3>Práctica: atajos de presentación</h3>
+                <ul>
+                  <li>
+                    <span class="key">F5</span> iniciar desde el principio.
+                  </li>
+                  <li>
+                    <span class="key">Shift</span>+<span class="key">F5</span>
+                    iniciar desde la diapositiva actual.
+                  </li>
+                  <li>
+                    <span class="key">B</span> pantalla en negro (pausa para
+                    hablar).
+                  </li>
+                  <li>
+                    <span class="key">Esc</span> salir de la presentación.
+                  </li>
+                  <li>
+                    Escribe un número y <span class="key">Enter</span> para ir a
+                    esa diapositiva.
+                  </li>
+                </ul>
+                <p>
+                  Activa la <span class="ruta">Vista del moderador</span>: tú
+                  ves notas y la siguiente diapositiva; el público, solo la
+                  actual.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="slide">
+            <p class="tag mono">Práctica integradora</p>
+            <h2>Mini-proyecto: presentación de 5 minutos</h2>
+            <p>
+              Prepara y presenta una exposición breve sobre un tema o proyecto
+              de tu elección, de <b>6 a 8 diapositivas</b>.
+            </p>
+            <div class="box practice">
+              <h3>Debe incluir</h3>
+              <ol>
+                <li>
+                  <b>Mensaje central</b> en una frase y un esquema con apertura,
+                  desarrollo y cierre.
+                </li>
+                <li>
+                  <b>Diseño definido en el patrón</b> de diapositivas (fuentes,
+                  colores, logotipo).
+                </li>
+                <li>
+                  Texto breve, con <b>títulos que informan</b> y un mínimo de 24
+                  pt.
+                </li>
+                <li>
+                  Al menos <b>una imagen</b> bien recortada y
+                  <b>un gráfico</b> con una sola conclusión resaltada.
+                </li>
+                <li>
+                  Una <b>transición</b> uniforme y animación solo donde ayude.
+                </li>
+                <li><b>Notas del orador</b> y un ensayo cronometrado.</li>
+                <li>Exportación a <b>PDF</b> como plan B.</li>
+              </ol>
+            </div>
+            <p class="muted" style="margin-top: 0.8rem">
+              Al exponer, pide retroalimentación: ¿qué se entendió con claridad
+              y qué no?
+            </p>
+          </section>
+        </div>
+
+        <nav>
+          <button id="prev">← Anterior</button>
+          <div class="dots" id="dots"></div>
+          <button id="next">Siguiente →</button>
+        </nav>
+
+        <script>
+          const slides = document.querySelectorAll(".slide");
+          const dotsEl = document.getElementById("dots");
+          const curEl = document.getElementById("cur");
+          document.getElementById("tot").textContent = slides.length;
+          let i = 0;
+          slides.forEach((_, idx) => {
+            const d = document.createElement("div");
+            d.className = "dot" + (idx === 0 ? " on" : "");
+            dotsEl.appendChild(d);
+          });
+          function show(n) {
+            slides[i].classList.remove("active");
+            dotsEl.children[i].classList.remove("on");
+            i = (n + slides.length) % slides.length;
+            slides[i].classList.add("active");
+            dotsEl.children[i].classList.add("on");
+            curEl.textContent = i + 1;
+            slides[i].scrollTop = 0;
+          }
+          document.getElementById("next").onclick = () => show(i + 1);
+          document.getElementById("prev").onclick = () => show(i - 1);
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") show(i + 1);
+            if (e.key === "ArrowLeft") show(i - 1);
+          });
+        </script>
+      </body>
+    </html>
+  </body>
+</html>
