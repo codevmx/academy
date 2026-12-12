@@ -1,0 +1,511 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clase 5: Pensamiento Lógico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a; --panel:#131313; --text:#f2f2f2; --muted:#a6a6a6; --border:#262626;
+    --accent:#a855f7; --accent-soft:rgba(168,85,247,.14);
+    --basic:#22c55e; --basic-soft:rgba(34,197,94,.09);
+    --inter:#f59e0b; --inter-soft:rgba(245,158,11,.09);
+    --warn:#f43f5e; --warn-soft:rgba(244,63,94,.10);
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  *{box-sizing:inherit;}
+  html,body{height:100%;margin:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  .deck{width:100%; height:100%; display:flex; align-items:center; justify-content:center;}
+  .slide{
+    display:none; width:min(1040px,95vw); max-height:78vh; overflow-y:auto;
+    padding:1.6rem clamp(1rem,3.5vw,2.4rem); border:1px solid var(--border); border-radius:18px;
+    background:var(--panel);
+  }
+  .slide.active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  .tag{color:var(--accent); font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; margin:0 0 .4rem;}
+  h1{font-size:clamp(1.6rem,4vw,2.4rem); margin:.2rem 0 .6rem; line-height:1.15;}
+  h2{font-size:clamp(1.25rem,3vw,1.7rem); margin:0 0 .5rem; color:var(--accent);}
+  p{line-height:1.55; font-size:1rem; margin:.4rem 0;}
+  .muted{color:var(--muted);}
+  ul,ol{padding-left:1.2rem; margin:.4rem 0;}
+  li{margin:.3rem 0; line-height:1.5; font-size:.97rem;}
+  .bracket{color:var(--accent); font-family:'JetBrains Mono', monospace;}
+  .title-slide{text-align:center;}
+  .title-slide .bracket{font-size:2.5rem;}
+
+  /* Level blocks */
+  .levels{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:.8rem;}
+  @media (max-width:760px){.levels{grid-template-columns:1fr;}}
+  .lv{border-radius:12px; padding:.8rem 1rem; border:1px solid var(--border);}
+  .lv h3{margin:0 0 .5rem; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; font-family:'JetBrains Mono', monospace;}
+  .lv-b{border-color:var(--basic); background:var(--basic-soft);}
+  .lv-b h3{color:var(--basic);}
+  .lv-i{border-color:var(--inter); background:var(--inter-soft);}
+  .lv-i h3{color:var(--inter);}
+  body.f-b .lv-i, body.f-i .lv-b{display:none;}
+  body.f-b .levels, body.f-i .levels{grid-template-columns:1fr;}
+
+  .idea{border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:6px; padding:.5rem .8rem; margin:.6rem 0; font-size:.96rem;}
+  .idea b{color:var(--accent);}
+  .mini{display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin:.5rem 0;}
+  .mini div{border:1px solid var(--border); border-radius:8px; padding:.45rem .6rem; font-size:.9rem; line-height:1.4;}
+  .mini b{color:var(--accent);}
+  .code{font-family:'JetBrains Mono', monospace; font-size:.82rem; line-height:1.6; border-left:3px solid var(--inter); background:#ffffff08; border-radius:6px; padding:.55rem .8rem; margin:.5rem 0; white-space:pre; overflow-x:auto;}
+  .code .k{color:var(--inter);}
+  .no{color:var(--warn); font-family:'JetBrains Mono', monospace;}
+  .si{color:var(--basic); font-family:'JetBrains Mono', monospace;}
+  .flow{display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:.5rem 0; font-family:'JetBrains Mono', monospace; font-size:.8rem;}
+  .flow span{border:1px solid var(--basic); border-radius:6px; padding:.2rem .55rem; background:var(--basic-soft);}
+  .flow i{color:var(--muted); font-style:normal;}
+  table{border-collapse:collapse; font-family:'JetBrains Mono', monospace; font-size:.8rem; margin:.5rem 0;}
+  th,td{border:1px solid var(--border); padding:.3rem .7rem; text-align:center;}
+  th{background:var(--inter-soft); color:var(--inter);}
+  .fig{display:flex; flex-wrap:wrap; gap:1rem; align-items:center; margin:.5rem 0;}
+  .fig svg{width:100%; max-width:300px; height:auto; flex:0 0 auto;}
+  .legend{font-size:.88rem; line-height:1.6; flex:1 1 150px;}
+  .sv-line{stroke:var(--basic); fill:none; stroke-width:1.6;}
+  .sv-shape{stroke:var(--basic); fill:var(--basic-soft); stroke-width:1.6;}
+  .sv-text{fill:var(--text); font-size:12px; font-family:'Space Grotesk',sans-serif; text-anchor:middle;}
+  .sv-small{fill:var(--basic); font-size:11px; font-family:'JetBrains Mono',monospace; text-anchor:middle;}
+  .sv-head{fill:var(--basic);}
+
+  /* Controls */
+  .filter{
+    position:fixed; top:calc(.8rem + env(safe-area-inset-top,0px)); left:1rem;
+    display:flex; gap:.3rem; z-index:5;
+  }
+  .filter button{padding:.3rem .75rem; font-size:.78rem; font-family:'JetBrains Mono',monospace;}
+  .filter button.on{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  nav{
+    position:fixed; bottom:calc(1.1rem + env(safe-area-inset-bottom,0px)); left:0; right:0;
+    display:flex; align-items:center; justify-content:center; gap:1rem;
+  }
+  button{
+    background:var(--panel); color:var(--text); border:1px solid var(--border);
+    border-radius:999px; padding:.55rem 1.1rem; font-family:inherit; cursor:pointer; font-size:.9rem;
+  }
+  button:hover{border-color:var(--accent); color:var(--accent);}
+  .dots{display:flex; gap:.35rem; flex-wrap:wrap; justify-content:center; max-width:200px;}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--border);}
+  .dot.on{background:var(--accent);}
+  .counter{position:fixed; top:calc(1rem + env(safe-area-inset-top,0px)); right:1.2rem; color:var(--muted); font-size:.8rem; font-family:'JetBrains Mono', monospace;}
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){--bg:#f6f5f8; --panel:#ffffff; --text:#161616; --muted:#5b5b5b; --border:#e3e1e6; --accent:#7e22ce; --basic:#15803d; --inter:#b45309; --warn-soft:rgba(244,63,94,.07);}
+    .code{background:#0000000a;}
+  }
+</style>
+</head>
+<body>
+<div class="filter" role="group" aria-label="Nivel a mostrar">
+  <button data-f="" class="on">Todo</button>
+  <button data-f="f-b">Básico</button>
+  <button data-f="f-i">Intermedio</button>
+</div>
+<div class="counter"><span id="cur">1</span> / <span id="tot">12</span></div>
+<div class="deck">
+
+  <section class="slide active title-slide">
+    <div class="bracket">{ }</div>
+    <p class="tag mono">Exploradores Digitales · Nivel Básico e Intermedio</p>
+    <h1>Pensamiento Lógico</h1>
+    <p class="muted">Clase 5 — Aprender a resolver problemas paso a paso</p>
+    <p class="muted mono" style="font-size:.82rem">Cada tema trae la explicación <span style="color:var(--basic)">Básica</span> y una ampliación <span style="color:var(--inter)">Intermedia</span>. Usa los botones de arriba para ver un solo nivel.</p>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 1</p>
+    <h2>¿Qué es el pensamiento lógico?</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>El <b>pensamiento lógico</b> es pensar de forma ordenada: observar una situación, separarla en partes y llegar a una conclusión <b>paso a paso</b>, sin saltarse pasos.</p>
+        <ul>
+          <li>Para preparar café hay un orden: calentar agua, poner el café, servir. Si lo cambias, no sale bien.</li>
+          <li>Se entrena con práctica.</li>
+        </ul>
+        <div class="idea"><b>Idea clave:</b> pensar lógico es pensar con orden y con razones.</div>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p>Se apoya en cuatro habilidades, base del <b>pensamiento computacional</b>:</p>
+        <div class="mini">
+          <div><b>Descomposición</b><br>Dividir un problema en partes pequeñas.</div>
+          <div><b>Patrones</b><br>Ver qué se repite.</div>
+          <div><b>Abstracción</b><br>Quedarse con lo importante.</div>
+          <div><b>Algoritmos</b><br>Definir los pasos de la solución.</div>
+        </div>
+        <p><b>Razonamiento deductivo:</b> "Si todos los usuarios registrados pueden entrar y Ana está registrada, entonces Ana puede entrar."</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 2</p>
+    <h2>Problemas y soluciones</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Un <b>problema</b> es una situación que queremos resolver. La <b>solución</b> son los pasos que nos llevan al resultado.</p>
+        <div class="flow"><span>1 Entender</span><i>→</i><span>2 Planear</span><i>→</i><span>3 Hacer</span><i>→</i><span>4 Revisar</span></div>
+        <p><b>Ejemplo:</b> "No puedo imprimir". ¿Hay papel? ¿Está conectada? ¿Tiene tinta?</p>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p>Para definir bien un problema identifica:</p>
+        <ul>
+          <li><b>Entradas:</b> los datos que tengo.</li>
+          <li><b>Salida:</b> el resultado que quiero.</li>
+          <li><b>Restricciones:</b> tiempo, dinero o reglas.</li>
+        </ul>
+        <p><b>Ejemplo:</b> calcular el total de una compra. Entradas: precios y cantidades. Salida: total a pagar. Restricción: 10% de descuento si pasa de $1,000.</p>
+        <p class="muted">Un problema puede tener varias soluciones: compáralas por claridad, rapidez y costo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 3</p>
+    <h2>Secuencias</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Una <b>secuencia</b> es una serie de pasos que se hacen en un orden. Si cambias el orden, cambia el resultado.</p>
+        <p><b>Ejemplo: lavarse las manos</b></p>
+        <div class="flow"><span>Mojar</span><i>→</i><span>Jabón</span><i>→</i><span>Frotar</span><i>→</i><span>Enjuagar</span><i>→</i><span>Secar</span></div>
+        <p><b>Actividad:</b> ordena los pasos para enviar un correo: <i>Escribir el mensaje · Abrir el correo · Presionar Enviar · Escribir el destinatario</i>.</p>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p>En la <b>estructura secuencial</b> las instrucciones se ejecutan una tras otra, de arriba hacia abajo.</p>
+<div class="code">1  <span class="k">LEER</span> precio
+2  <span class="k">LEER</span> cantidad
+3  total ← precio × cantidad
+4  <span class="k">MOSTRAR</span> total</div>
+        <p>El símbolo <b>←</b> significa "guardar en". Si el paso 3 va antes del 2, falla: usa una cantidad que todavía no existe (<b>dependencia</b>).</p>
+        <p class="muted"><b>Prueba de escritorio:</b> simula los pasos con datos reales para comprobar el resultado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 4</p>
+    <h2>Algoritmos</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Un <b>algoritmo</b> es una lista de pasos claros y ordenados para resolver un problema. Una receta de cocina es un algoritmo.</p>
+        <p>Debe ser <b>claro</b>, <b>ordenado</b> y <b>terminar</b> (tener un fin).</p>
+        <p><b>Ejemplo: preparar un té</b></p>
+        <ol>
+          <li>Hervir agua.</li>
+          <li>Poner la bolsita en la taza.</li>
+          <li>Verter el agua.</li>
+          <li>Esperar 3 minutos y retirar la bolsita.</li>
+        </ol>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p>Todo algoritmo tiene <b>entrada → proceso → salida</b>, y es finito, preciso (sin ambigüedad) y eficiente.</p>
+        <p><b>Pseudocódigo:</b> promedio de 3 calificaciones</p>
+<div class="code"><span class="k">INICIO</span>
+  <span class="k">LEER</span> c1, c2, c3
+  suma ← c1 + c2 + c3
+  promedio ← suma / 3
+  <span class="k">MOSTRAR</span> promedio
+<span class="k">FIN</span></div>
+        <p class="muted">El pseudocódigo es escribir el algoritmo en un lenguaje parecido al humano, antes de programar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 5</p>
+    <h2>Instrucciones</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Una <b>instrucción</b> es una orden clara y concreta que dice qué hacer. Debe entenderse de una sola manera.</p>
+        <p><span class="no">✗</span> "Pon la mesa."</p>
+        <p><span class="si">✓</span> "Coloca 4 platos, 4 vasos y 4 cubiertos."</p>
+        <div class="idea"><b>Juego del robot:</b> un compañero da instrucciones ("avanza 3 pasos", "gira a la derecha") para que otro, con los ojos cerrados, llegue a la puerta.</div>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p>Tipos de instrucción:</p>
+        <ul>
+          <li><b>Entrada:</b> <span class="mono">LEER nombre</span></li>
+          <li><b>Proceso:</b> <span class="mono">total ← precio × cantidad</span></li>
+          <li><b>Salida:</b> <span class="mono">MOSTRAR "Hola", nombre</span></li>
+        </ul>
+        <p>Una computadora <b>no interpreta ni supone</b>: es literal. Hay que dar el detalle justo, sin pasos de más.</p>
+        <p class="muted"><b>Ejercicio:</b> pide a un compañero que dibuje un cuadrado solo con tus instrucciones. ¿Qué faltó (tamaño, dónde empezar, hacia dónde girar)?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 6</p>
+    <h2>Decisiones</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Una <b>decisión</b> es elegir un camino según la situación.</p>
+        <ul>
+          <li><b>Lluvia:</b> si llueve, llevo paraguas; si no, salgo sin él.</li>
+          <li><b>Semáforo:</b> si está en rojo me detengo; si está en verde avanzo.</li>
+          <li><b>Cajero:</b> si hay saldo, entrega dinero; si no, avisa.</li>
+        </ul>
+        <div class="idea"><b>Idea clave:</b> SI pasa algo → hago esto; SI NO → hago otra cosa.</div>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p><b>Estructura selectiva:</b></p>
+<div class="code"><span class="k">SI</span> edad ≥ 18 <span class="k">ENTONCES</span>
+  <span class="k">MOSTRAR</span> "Mayor de edad"
+<span class="k">SI NO</span>
+  <span class="k">MOSTRAR</span> "Menor de edad"
+<span class="k">FIN SI</span></div>
+        <p><b>Decisiones en cascada:</b></p>
+<div class="code"><span class="k">SI</span> nota ≥ 90 <span class="k">ENTONCES</span> "Excelente"
+<span class="k">SI NO SI</span> nota ≥ 70 <span class="k">ENTONCES</span> "Aprobado"
+<span class="k">SI NO</span> "Reprobado"</div>
+        <p class="muted">El orden importa: se revisa de arriba hacia abajo y se detiene en la primera condición verdadera. En Excel es la función <span class="mono">=SI(…)</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 7</p>
+    <h2>Condiciones</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Una <b>condición</b> es una pregunta cuya respuesta es <b>sí o no</b> (verdadero o falso).</p>
+        <ul>
+          <li>¿Hace frío?</li>
+          <li>¿Mi saldo alcanza?</li>
+          <li>¿Es mayor de 18 años?</li>
+        </ul>
+        <p>Según la respuesta, se toma la decisión.</p>
+        <div class="idea"><b>Idea clave:</b> sin condición no hay decisión.</div>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p><b>Comparación:</b> <span class="mono">=</span> igual · <span class="mono">≠</span> distinto · <span class="mono">&gt;</span> mayor · <span class="mono">&lt;</span> menor · <span class="mono">≥</span> · <span class="mono">≤</span></p>
+        <p><b>Lógicos:</b> <b>Y</b> (las dos deben cumplirse), <b>O</b> (basta con una), <b>NO</b> (invierte el resultado).</p>
+        <p><span class="mono">SI usuario_correcto Y clave_correcta ENTONCES permitir acceso</span></p>
+        <table>
+          <tr><th>A</th><th>B</th><th>A Y B</th><th>A O B</th></tr>
+          <tr><td>V</td><td>V</td><td>V</td><td>V</td></tr>
+          <tr><td>V</td><td>F</td><td>F</td><td>V</td></tr>
+          <tr><td>F</td><td>V</td><td>F</td><td>V</td></tr>
+          <tr><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 8</p>
+    <h2>Variables</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Una <b>variable</b> es una "cajita con nombre" donde guardamos un dato que <b>puede cambiar</b>.</p>
+        <ul>
+          <li><span class="mono">nombre = "Ana"</span></li>
+          <li><span class="mono">edad = 20</span></li>
+          <li><span class="mono">puntos = 0</span> → en un juego cambia: 0, 10, 20…</li>
+        </ul>
+        <p><b>Ejemplo real:</b> empiezas con un saldo de $500, compras algo de $100 y tu saldo ahora es $400.</p>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p>Una variable tiene <b>nombre, valor y tipo</b> (número, texto o verdadero/falso).</p>
+<div class="code">saldo ← saldo − 100     <span class="k">// toma el valor actual,</span>
+                        <span class="k">// resta 100 y lo guarda</span>
+veces ← veces + 1       <span class="k">// contador</span>
+suma  ← suma + valor    <span class="k">// acumulador</span></div>
+        <table>
+          <tr><th>Paso</th><th>saldo</th></tr>
+          <tr><td>Inicio</td><td>500</td></tr>
+          <tr><td>Compra 100</td><td>400</td></tr>
+          <tr><td>Compra 150</td><td>250</td></tr>
+        </table>
+        <p class="muted">Buenas prácticas: nombres claros (<span class="mono">precio_unitario</span>, no <span class="mono">x</span>) y dar un valor inicial antes de usarla.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 9</p>
+    <h2>Diagramas de flujo</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Un <b>diagrama de flujo</b> es un dibujo que muestra los pasos de un proceso con figuras y flechas.</p>
+        <div class="fig">
+          <svg viewBox="0 0 360 315" role="img" aria-label="Diagrama de flujo: inicio, pregunta si llueve, si sí llevar paraguas, si no salir normal, fin">
+            <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="sv-head"/></marker></defs>
+            <ellipse cx="180" cy="26" rx="50" ry="18" class="sv-shape"/>
+            <text x="180" y="30" class="sv-text">Inicio</text>
+            <line x1="180" y1="44" x2="180" y2="68" class="sv-line" marker-end="url(#arr)"/>
+            <polygon points="180,70 250,110 180,150 110,110" class="sv-shape"/>
+            <text x="180" y="114" class="sv-text">¿Llueve?</text>
+            <polyline points="110,110 60,110 60,183" class="sv-line" marker-end="url(#arr)"/>
+            <text x="85" y="102" class="sv-small">Sí</text>
+            <polyline points="250,110 300,110 300,183" class="sv-line" marker-end="url(#arr)"/>
+            <text x="275" y="102" class="sv-small">No</text>
+            <rect x="5" y="185" width="110" height="40" rx="4" class="sv-shape"/>
+            <text x="60" y="209" class="sv-text">Llevar paraguas</text>
+            <rect x="245" y="185" width="110" height="40" rx="4" class="sv-shape"/>
+            <text x="300" y="209" class="sv-text">Salir normal</text>
+            <polyline points="60,225 60,250 180,250 180,270" class="sv-line" marker-end="url(#arr)"/>
+            <polyline points="300,225 300,250 180,250" class="sv-line"/>
+            <ellipse cx="180" cy="290" rx="50" ry="18" class="sv-shape"/>
+            <text x="180" y="294" class="sv-text">Fin</text>
+          </svg>
+          <div class="legend">
+            <b>Símbolos:</b><br>
+            ⬭ Óvalo: inicio o fin<br>
+            ▭ Rectángulo: una acción<br>
+            ◇ Rombo: una decisión (Sí / No)<br>
+            → Flechas: el orden
+          </div>
+        </div>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p><b>Reglas para un buen diagrama:</b></p>
+        <ul>
+          <li>Un solo inicio y al menos un fin.</li>
+          <li>Flujo de arriba hacia abajo y de izquierda a derecha.</li>
+          <li>Cada rombo con <b>dos salidas</b> rotuladas (Sí / No).</li>
+          <li>Textos cortos y flechas que no se crucen.</li>
+        </ul>
+        <p><b>Ciclos:</b> una flecha regresa a un paso anterior para repetir. Ejemplo: "pedir la contraseña hasta que sea correcta o se agoten 3 intentos".</p>
+        <p class="muted"><b>Herramientas:</b> papel, formas de Word o PowerPoint, o diagrams.net (draw.io).</p>
+        <div class="idea"><b>Práctica:</b> dibuja el diagrama del algoritmo "mayor de edad" del Tema 6.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 10</p>
+    <h2>Resolución de problemas</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <div class="mini">
+          <div><b>1 · Entender</b><br>¿Cuál es el problema?</div>
+          <div><b>2 · Planear</b><br>¿Qué pasos seguiré?</div>
+          <div><b>3 · Hacer</b><br>Ejecuta el plan.</div>
+          <div><b>4 · Revisar</b><br>¿Funcionó?</div>
+        </div>
+        <p><b>Ejemplo:</b> "Mi computadora no enciende". ¿Está conectada? ¿El enchufe tiene corriente? ¿Funciona con otro cable?</p>
+        <div class="idea"><b>Truco:</b> un problema grande se resuelve dividiéndolo en problemas pequeños.</div>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p><b>Depuración (buscar errores):</b> reproducir el fallo → aislar dónde ocurre → corregir → probar de nuevo.</p>
+        <p><b>Tipos de error:</b> de escritura (el programa no corre) y de <b>lógica</b> (corre, pero el resultado es incorrecto).</p>
+        <p><b>Prueba con distintos casos:</b></p>
+        <ul>
+          <li><b>Normales:</b> precio 100, cantidad 2.</li>
+          <li><b>Límite:</b> cantidad 0, o justo $1,000 en el descuento.</li>
+          <li><b>Inválidos:</b> cantidad negativa.</li>
+        </ul>
+        <p class="muted">Anota qué probaste y qué resultado obtuviste.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Reto integrador</p>
+    <h2>Pon a prueba tu pensamiento lógico</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico: una actividad cotidiana</h3>
+        <p>Elige una actividad (ir a la escuela, preparar un desayuno, sacar dinero del cajero) y:</p>
+        <ol>
+          <li>Escribe sus <b>pasos en orden</b>.</li>
+          <li>Incluye al menos <b>una decisión</b> ("si… entonces…").</li>
+          <li>Dibújala como <b>diagrama de flujo</b>.</li>
+        </ol>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio: algoritmo de una tienda</h3>
+        <p>Diseña un algoritmo que lea precio y cantidad, calcule el total y, <b>si el total es de $1,000 o más</b>, aplique 10% de descuento.</p>
+        <ol>
+          <li>Escríbelo en <b>pseudocódigo</b> con variables de nombres claros.</li>
+          <li>Dibuja su <b>diagrama de flujo</b>.</li>
+          <li>Prueba con 3 casos: total de 500, de 1000 y de 1200.</li>
+        </ol>
+        <p class="muted">Resultados esperados: 500 → $500 · 1000 → $900 · 1200 → $1,080.</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:.8rem">Comparte tu diagrama con un compañero: ¿puede seguirlo sin preguntarte nada?</p>
+  </section>
+
+</div>
+
+<nav>
+  <button id="prev">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">Siguiente →</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsEl = document.getElementById('dots');
+  const curEl = document.getElementById('cur');
+  document.getElementById('tot').textContent = slides.length;
+  let i = 0;
+  slides.forEach((_, idx) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (idx === 0 ? ' on' : '');
+    dotsEl.appendChild(d);
+  });
+  function show(n){
+    slides[i].classList.remove('active');
+    dotsEl.children[i].classList.remove('on');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('active');
+    dotsEl.children[i].classList.add('on');
+    curEl.textContent = i + 1;
+    slides[i].scrollTop = 0;
+  }
+  document.getElementById('next').onclick = () => show(i+1);
+  document.getElementById('prev').onclick = () => show(i-1);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(i+1);
+    if (e.key === 'ArrowLeft') show(i-1);
+  });
+  document.querySelectorAll('.filter button').forEach(b => {
+    b.onclick = () => {
+      document.body.classList.remove('f-b','f-i');
+      if (b.dataset.f) document.body.classList.add(b.dataset.f);
+      document.querySelectorAll('.filter button').forEach(x => x.classList.toggle('on', x === b));
+      slides[i].scrollTop = 0;
+    };
+  });
+</script>
+</body>
+</html>
+
+</body></html>
