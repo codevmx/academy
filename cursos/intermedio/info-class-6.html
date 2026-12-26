@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clase 6 programación PHP</title>
+<meta name="claude:search" content="Presentación de la Clase 6 de Exploradores Digitales, CWS Academy: introducción a la programación con ejemplos en PHP, en niveles básico e intermedio. Cubre qué es programar, lenguajes, algoritmos, variables, datos, operadores, condicionales, ciclos, funciones, depuración, programas sencillos e introducción a Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f5f8; --panel:#ffffff; --text:#161616; --muted:#5b5b5b; --border:#e3e1e6;
+    --accent:#7e22ce; --accent-soft:rgba(126,34,206,.10);
+    --basic:#15803d; --basic-soft:rgba(34,197,94,.09);
+    --inter:#b45309; --inter-soft:rgba(245,158,11,.10);
+    --warn:#e11d48; --code-bg:#0000000a; --str:#15803d; --num:#7e22ce; --com:#6b7280;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0a0a0a; --panel:#131313; --text:#f2f2f2; --muted:#a6a6a6; --border:#262626;
+      --accent:#a855f7; --accent-soft:rgba(168,85,247,.14);
+      --basic:#22c55e; --inter:#f59e0b; --warn:#f43f5e; --code-bg:#ffffff08;
+      --str:#4ade80; --num:#c084fc; --com:#8a8a8a;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0a0a0a; --panel:#131313; --text:#f2f2f2; --muted:#a6a6a6; --border:#262626;
+    --accent:#a855f7; --accent-soft:rgba(168,85,247,.14);
+    --basic:#22c55e; --inter:#f59e0b; --warn:#f43f5e; --code-bg:#ffffff08;
+    --str:#4ade80; --num:#c084fc; --com:#8a8a8a;
+  }
+  *{box-sizing:inherit;}
+  html,body{height:100%;margin:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  .deck{width:100%; height:100%; display:flex; align-items:center; justify-content:center;}
+  .slide{
+    display:none; width:min(1040px,95vw); max-height:78vh; overflow-y:auto;
+    padding:1.6rem clamp(1rem,3.5vw,2.4rem); border:1px solid var(--border); border-radius:18px;
+    background:var(--panel);
+  }
+  .slide.active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  .tag{color:var(--accent); font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; margin:0 0 .4rem;}
+  h1{font-size:clamp(1.6rem,4vw,2.4rem); margin:.2rem 0 .6rem; line-height:1.15;}
+  h2{font-size:clamp(1.25rem,3vw,1.7rem); margin:0 0 .5rem; color:var(--accent);}
+  p{line-height:1.55; font-size:1rem; margin:.4rem 0;}
+  .muted{color:var(--muted);}
+  ul,ol{padding-left:1.2rem; margin:.4rem 0;}
+  li{margin:.3rem 0; line-height:1.5; font-size:.97rem;}
+  .bracket{color:var(--accent); font-family:'JetBrains Mono', monospace;}
+  .title-slide{text-align:center;}
+  .title-slide .bracket{font-size:2.5rem;}
+  code{font-family:'JetBrains Mono',monospace; font-size:.86em; background:var(--accent-soft); padding:.05rem .3rem; border-radius:4px;}
+
+  .levels{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:.8rem;}
+  @media (max-width:760px){.levels{grid-template-columns:1fr;}}
+  .lv{border-radius:12px; padding:.8rem 1rem; border:1px solid var(--border); min-width:0;}
+  .lv h3{margin:0 0 .5rem; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; font-family:'JetBrains Mono', monospace;}
+  .lv-b{border-color:var(--basic); background:var(--basic-soft);}
+  .lv-b h3{color:var(--basic);}
+  .lv-i{border-color:var(--inter); background:var(--inter-soft);}
+  .lv-i h3{color:var(--inter);}
+  body.f-b .lv-i, body.f-i .lv-b{display:none;}
+  body.f-b .levels, body.f-i .levels{grid-template-columns:1fr;}
+
+  .idea{border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:6px; padding:.5rem .8rem; margin:.6rem 0; font-size:.96rem;}
+  .idea b{color:var(--accent);}
+  .mini{display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin:.5rem 0;}
+  .mini div{border:1px solid var(--border); border-radius:8px; padding:.45rem .6rem; font-size:.9rem; line-height:1.4;}
+  .mini b{color:var(--accent);}
+  .code{font-family:'JetBrains Mono', monospace; font-size:.8rem; line-height:1.6; border-left:3px solid var(--inter); background:var(--code-bg); border-radius:6px; padding:.55rem .8rem; margin:.5rem 0; white-space:pre; overflow-x:auto;}
+  .code .k{color:var(--inter); font-weight:600;}
+  .code .s{color:var(--str);}
+  .code .n{color:var(--num);}
+  .code .c{color:var(--com); font-style:italic;}
+  .out{font-family:'JetBrains Mono',monospace; font-size:.78rem; border-left:3px solid var(--basic); background:var(--basic-soft); border-radius:6px; padding:.4rem .8rem; margin:.3rem 0 .6rem; white-space:pre; overflow-x:auto;}
+  .out::before{content:"Salida:\A"; white-space:pre; color:var(--muted);}
+  .no{color:var(--warn); font-family:'JetBrains Mono', monospace;}
+  .si{color:var(--basic); font-family:'JetBrains Mono', monospace;}
+  .flow{display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:.5rem 0; font-family:'JetBrains Mono', monospace; font-size:.8rem;}
+  .flow span{border:1px solid var(--basic); border-radius:6px; padding:.2rem .55rem; background:var(--basic-soft);}
+  .flow i{color:var(--muted); font-style:normal;}
+  .tbl{border-collapse:collapse; font-size:.84rem; margin:.5rem 0; width:100%;}
+  .tbl th,.tbl td{border:1px solid var(--border); padding:.35rem .6rem; text-align:left; vertical-align:top;}
+  .lv-b .tbl th{background:var(--basic-soft); color:var(--basic);}
+  .lv-i .tbl th{background:var(--inter-soft); color:var(--inter);}
+  .steps{counter-reset:s; list-style:none; padding:0; margin:.5rem 0;}
+  .steps li{counter-increment:s; position:relative; padding-left:2rem; margin:.45rem 0;}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:.05rem; width:1.4rem; height:1.4rem; border-radius:50%; background:var(--basic-soft); border:1px solid var(--basic); color:var(--basic); font-family:'JetBrains Mono',monospace; font-size:.78rem; display:flex; align-items:center; justify-content:center;}
+
+  .filter{position:fixed; top:calc(.8rem + env(safe-area-inset-top,0px)); left:1rem; display:flex; gap:.3rem; z-index:5;}
+  .filter button{padding:.3rem .75rem; font-size:.78rem; font-family:'JetBrains Mono',monospace;}
+  .filter button.on{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  nav{position:fixed; bottom:calc(1.1rem + env(safe-area-inset-bottom,0px)); left:0; right:0; display:flex; align-items:center; justify-content:center; gap:1rem;}
+  button{background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:.55rem 1.1rem; font-family:inherit; cursor:pointer; font-size:.9rem;}
+  button:hover{border-color:var(--accent); color:var(--accent);}
+  .dots{display:flex; gap:.35rem; flex-wrap:wrap; justify-content:center; max-width:220px;}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--border);}
+  .dot.on{background:var(--accent);}
+  .counter{position:fixed; top:calc(1rem + env(safe-area-inset-top,0px)); right:1.2rem; color:var(--muted); font-size:.8rem; font-family:'JetBrains Mono', monospace;}
+</style>
+</head>
+<body>
+<div class="filter" role="group" aria-label="Nivel a mostrar">
+  <button data-f="" class="on">Todo</button>
+  <button data-f="f-b">Básico</button>
+  <button data-f="f-i">Intermedio</button>
+</div>
+<div class="counter"><span id="cur">1</span> / <span id="tot">14</span></div>
+<div class="deck">
+
+  <section class="slide active title-slide">
+    <div class="bracket">{ }</div>
+    <p class="tag mono">Exploradores Digitales · Nivel Básico e Intermedio</p>
+    <h1>Programación con PHP</h1>
+    <p class="muted">Clase 6 — Dar instrucciones a la computadora</p>
+    <p class="muted mono" style="font-size:.82rem">Cada tema trae la explicación <span style="color:var(--basic)">Básica</span> y una ampliación <span style="color:var(--inter)">Intermedia</span>. Los ejemplos usan PHP. Usa los botones de arriba para ver un solo nivel.</p>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 1</p>
+    <h2>¿Qué es programar?</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p><b>Programar</b> es escribir instrucciones claras y en orden para que la computadora haga una tarea. La computadora no piensa por sí sola: hace exactamente lo que le indicamos.</p>
+        <ul>
+          <li>Es como una receta de cocina: ingredientes, pasos y un plato final.</li>
+          <li>Un <b>programa</b> es el conjunto de esas instrucciones.</li>
+        </ul>
+        <div class="idea"><b>Idea clave:</b> programar es explicarle a la computadora, paso a paso, qué hacer.</div>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p>Todo programa sigue el mismo esquema:</p>
+        <div class="flow"><span>Entrada</span><i>→</i><span>Proceso</span><i>→</i><span>Salida</span></div>
+        <p><b>Ejemplo:</b> una calculadora recibe dos números (entrada), los suma (proceso) y muestra el resultado (salida).</p>
+        <pre class="code">&lt;?php
+echo "Hola, mundo";</pre>
+        <div class="out">Hola, mundo</div>
+        <p class="muted">El código se escribe en un lenguaje formal, sin ambigüedades: un error de escritura puede impedir que el programa funcione.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 2</p>
+    <h2>Lenguajes de programación</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Un <b>lenguaje de programación</b> es el idioma con el que escribimos instrucciones para la computadora. Hay muchos, cada uno con su uso.</p>
+        <ul>
+          <li><b>PHP:</b> crea el "detrás de escena" de los sitios web (formularios, usuarios, tiendas en línea).</li>
+          <li><b>JavaScript:</b> da vida a las páginas en el navegador.</li>
+          <li><b>Python:</b> fácil de leer, muy usado en datos e IA.</li>
+          <li><b>Java, Kotlin, Swift:</b> aplicaciones móviles y de empresa.</li>
+          <li><b>SQL:</b> consultar bases de datos.</li>
+        </ul>
+        <div class="idea"><b>Idea clave:</b> la lógica es la misma en todos; cambia la forma de escribirla.</div>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <table class="tbl">
+          <tr><th>Lenguaje</th><th>Se usa para</th></tr>
+          <tr><td>PHP</td><td>Web del lado del servidor, WordPress, sistemas con base de datos</td></tr>
+          <tr><td>JavaScript</td><td>Web (navegador y servidor)</td></tr>
+          <tr><td>Python</td><td>Datos, automatización, IA</td></tr>
+          <tr><td>C / C++</td><td>Sistemas, videojuegos, mucha velocidad</td></tr>
+        </table>
+        <ul>
+          <li><b>Alto nivel:</b> cercano al lenguaje humano (PHP, Python). <b>Bajo nivel:</b> cercano a la máquina (C).</li>
+          <li><b>Compilado:</b> se traduce completo antes de ejecutar. <b>Interpretado:</b> se traduce al ejecutar; PHP es interpretado y corre en un servidor.</li>
+          <li>HTML y CSS describen contenido y estilo; por sí solos no son programación. PHP se mezcla con HTML para generar páginas.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 3</p>
+    <h2>Algoritmos</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Un <b>algoritmo</b> es una lista de pasos ordenados para resolver un problema. Antes de programar, primero se piensa el algoritmo.</p>
+        <p><b>Ejemplo: sumar dos números</b></p>
+        <ol class="steps"><li>Pedir el primer número.</li><li>Pedir el segundo número.</li><li>Sumarlos.</li><li>Mostrar el resultado.</li></ol>
+        <div class="idea"><b>Idea clave:</b> un buen algoritmo es claro, ordenado y termina.</div>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <p>El algoritmo se escribe primero en <b>pseudocódigo</b> y luego se traduce al lenguaje:</p>
+        <pre class="code">&lt;?php
+// Algoritmo: sumar dos números
+$a = (float) readline("Primer número: ");
+$b = (float) readline("Segundo número: ");
+$suma = $a + $b;
+echo "La suma es " . $suma;</pre>
+        <div class="out">Primer número: 4
+Segundo número: 2.5
+La suma es 6.5</div>
+        <p class="muted">Un algoritmo debe ser <b>finito</b>, <b>preciso</b> y producir un resultado. Se puede probar a mano antes de programarlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 4</p>
+    <h2>Variables</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Una <b>variable</b> es una caja con nombre donde el programa guarda un valor para usarlo después. El valor puede cambiar. En PHP toda variable empieza con <code>$</code>.</p>
+        <pre class="code">$nombre = "Ana";
+$saldo = 500;
+$saldo = $saldo - 100;</pre>
+        <p>Ahora <code>$saldo</code> vale <b>400</b>: la caja guardó el nuevo valor.</p>
+        <div class="idea"><b>Idea clave:</b> variable = nombre + valor que puede cambiar.</div>
+      </div>
+      <div class="lv lv-i">
+        <h3>● Intermedio</h3>
+        <ul>
+          <li>El signo <code>=</code> <b>asigna</b>: guarda el valor de la derecha en la variable de la izquierda.</li>
+          <li>Cada instrucción termina con punto y coma <code>;</code>.</li>
+          <li>Reglas de nombres: empiezan con <code>$</code> y una letra; sin espacios; <code>$edad</code> y <code>$Edad</code> son distintas.</li>
+          <li>Usa nombres que expliquen: <code>$precio_total</code> y no <code>$x</code>.</li>
+          <li>Atajos: <code>$puntos += 10;</code> equivale a <code>$puntos = $puntos + 10;</code> y <code>$puntos++</code> suma 1.</li>
+          <li>Constante: un valor que no cambia, con <code>define("IVA", 0.16);</code>.</li>
+        </ul>
+        <pre class="code">define("IVA", 0.16);
+$puntos = 0;
+$puntos += 10;</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 5</p>
+    <h2>Datos</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Los <b>datos</b> son la información con la que trabaja el programa. Tienen un <b>tipo</b>:</p>
+        <div class="mini">
+          <div><b>Número entero</b><br><code>7</code></div>
+          <div><b>Número decimal</b><br><code>3.5</code></div>
+          <div><b>Texto (string)</b><br><code>"Hola"</code></div>
+          <div><b>Verdadero / Falso</b><br><code>true</code></div>
+        </div>
+        <p><b>Ojo:</b> <code>5</code> es un número y <code>"5"</code> es un texto.</p>
+        <div class="idea"><b>Idea clave:</b> el tipo de dato decide qué se puede hacer con él.</div>
+      </div>
+      <div class="lv lv-i">
+        <pre class="code">echo "5" . "3", " ", 5 + 3, "\n";
+echo gettype(7), " ", gettype(3.5), "\n";
+var_dump((int) "5", (float) "3.5");
+$frutas = ["manzana", "pera", "uva"];
+echo $frutas[0], " ", count($frutas);</pre>
+        <div class="out">53 8
+integer double
+int(5)
+float(3.5)
+manzana 3</div>
+        <ul>
+          <li>El punto <code>.</code> <b>une textos</b>; el <code>+</code> suma números.</li>
+          <li><code>readline()</code> siempre devuelve <b>texto</b>: conviértelo con <code>(int)</code> o <code>(float)</code>.</li>
+          <li>Un <b>arreglo</b> (array) guarda varios datos; el primero está en la posición <code>0</code>.</li>
+          <li><code>gettype()</code> y <code>var_dump()</code> muestran el tipo de un dato.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 6</p>
+    <h2>Operadores</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Los <b>operadores</b> son símbolos que hacen una operación con los datos.</p>
+        <table class="tbl">
+          <tr><th>Tipo</th><th>Símbolos</th><th>Ejemplo</th></tr>
+          <tr><td>Matemáticos</td><td><code>+ - * /</code></td><td><code>7 / 2</code> → 3.5</td></tr>
+          <tr><td>Comparación</td><td><code>&gt; &lt; ==</code></td><td><code>5 &gt; 3</code> → true</td></tr>
+        </table>
+        <div class="idea"><b>Idea clave:</b> <code>=</code> guarda un valor; <code>==</code> compara dos valores.</div>
+      </div>
+      <div class="lv lv-i">
+        <pre class="code">echo intdiv(7, 2), " ", 7 % 2, " ", 2 ** 3, "\n";
+$n = 8;
+echo ($n % 2 == 0) ? "par" : "impar", "\n";
+echo 2 + 3 * 4, " ", (2 + 3) * 4;</pre>
+        <div class="out">3 1 8
+par
+14 20</div>
+        <ul>
+          <li><code>intdiv()</code> división entera, <code>%</code> residuo, <code>**</code> potencia.</li>
+          <li>Comparación: <code>== != &gt; &lt; &gt;= &lt;=</code>. Lógicos: <code>&amp;&amp;</code> (y), <code>||</code> (o), <code>!</code> (no).</li>
+          <li><code>5 == "5"</code> es verdadero, pero <code>5 === "5"</code> es falso: <code>===</code> compara también el tipo.</li>
+          <li>Se respeta la prioridad: primero <code>**</code>, luego <code>* /</code>, luego <code>+ -</code>; los paréntesis mandan.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 7</p>
+    <h2>Condicionales</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Un <b>condicional</b> hace que el programa <b>decida</b>: si algo es verdad hace una cosa, y si no, hace otra.</p>
+        <p><b>Ejemplo cotidiano:</b> si llueve, llevo paraguas; si no, salgo sin él.</p>
+        <pre class="code">$edad = 20;
+if ($edad >= 18) {
+    echo "Puedes votar";
+} else {
+    echo "Aún no puedes votar";
+}</pre>
+        <div class="idea"><b>Idea clave:</b> <code>if</code> significa "si", <code>else</code> significa "si no". Las llaves <code>{ }</code> encierran lo que se hace.</div>
+      </div>
+      <div class="lv lv-i">
+        <pre class="code">$nota = 85;
+if ($nota >= 90) {
+    echo "Excelente";
+} elseif ($nota >= 70) {
+    echo "Aprobado";
+} else {
+    echo "Reprobado";
+}</pre>
+        <div class="out">Aprobado</div>
+        <ul>
+          <li><code>elseif</code> agrega más caminos; se revisan en orden y entra el primero que sea verdadero.</li>
+          <li>Las <b>llaves</b> marcan el bloque; la sangría (4 espacios) solo ayuda a leer.</li>
+          <li>Se pueden combinar: <code>if ($edad &gt;= 18 &amp;&amp; $tiene_id)</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 8</p>
+    <h2>Ciclos</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Un <b>ciclo</b> repite instrucciones varias veces, sin escribirlas una por una.</p>
+        <p><b>Ejemplo:</b> contar del 1 al 5.</p>
+        <pre class="code">for ($numero = 1; $numero &lt;= 5; $numero++) {
+    echo $numero . "\n";
+}</pre>
+        <div class="out">1
+2
+3
+4
+5</div>
+        <div class="idea"><b>Idea clave:</b> un ciclo repite; el programa se encarga del trabajo repetitivo.</div>
+      </div>
+      <div class="lv lv-i">
+        <ul>
+          <li><b>for:</b> cuando sabes cuántas veces repetir. Tiene inicio, condición y avance: <code>$n = 1; $n &lt;= 5; $n++</code>.</li>
+          <li><b>while:</b> repite mientras la condición sea verdadera.</li>
+          <li><b>foreach:</b> recorre cada elemento de un arreglo.</li>
+          <li>Cuida que la condición cambie, o el ciclo será <b>infinito</b>.</li>
+        </ul>
+        <pre class="code">$suma = 0;
+for ($n = 1; $n &lt;= 5; $n++) {
+    $suma = $suma + $n;
+}
+echo $suma;
+
+$intentos = 0;
+while ($intentos &lt; 3) {
+    $intentos = $intentos + 1;
+}
+foreach ($frutas as $fruta) {
+    echo $fruta . " ";
+}</pre>
+        <div class="out">15</div>
+        <p class="muted">Patrón <b>acumulador</b>: una variable que va sumando en cada vuelta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 9</p>
+    <h2>Funciones</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Una <b>función</b> es un bloque de instrucciones con nombre que puedes usar cuantas veces quieras.</p>
+        <pre class="code">function saludar() {
+    echo "Hola\n";
+}
+
+saludar();
+saludar();</pre>
+        <p>Se define una vez y se "llama" cada vez que se necesita.</p>
+        <div class="idea"><b>Idea clave:</b> una función es como una receta guardada con su nombre.</div>
+      </div>
+      <div class="lv lv-i">
+        <p>Las funciones reciben <b>parámetros</b> y pueden devolver un resultado con <code>return</code>.</p>
+        <pre class="code">function calcular_total($precio, $cantidad) {
+    return $precio * $cantidad;
+}
+
+$total = calcular_total(25, 4);
+echo $total;</pre>
+        <div class="out">100</div>
+        <ul>
+          <li>Evitan repetir código y facilitan hacer cambios en un solo lugar.</li>
+          <li>Una función debe hacer <b>una sola cosa</b> y tener un nombre claro.</li>
+          <li>PHP ya trae miles de funciones: <code>count()</code>, <code>strlen()</code>, <code>round()</code>, <code>date()</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 10</p>
+    <h2>Depuración</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p>Un <b>error</b> (bug) es una falla en el programa. <b>Depurar</b> es buscarlo y corregirlo. Todo programador comete errores: es normal.</p>
+        <ol class="steps">
+          <li>Lee el mensaje de error: indica qué pasó y en qué línea.</li>
+          <li>Revisa esa línea y las anteriores (¿falta un <code>;</code>, un <code>$</code> o una llave?).</li>
+          <li>Corrige una cosa a la vez.</li>
+          <li>Vuelve a probar.</li>
+        </ol>
+        <div class="idea"><b>Idea clave:</b> un error no es un fracaso, es una pista.</div>
+      </div>
+      <div class="lv lv-i">
+        <table class="tbl">
+          <tr><th>Tipo</th><th>Cuándo ocurre</th></tr>
+          <tr><td>Sintaxis</td><td>Está mal escrito; no se ejecuta</td></tr>
+          <tr><td>Ejecución</td><td>Falla mientras corre</td></tr>
+          <tr><td>Lógico</td><td>Corre, pero da un resultado incorrecto</td></tr>
+        </table>
+        <pre class="code">$x = 5          // falta el ;
+echo $x;
+
+echo 10 / 0;
+
+$precio = 100;
+$cantidad = 3;
+echo $precio . $cantidad;</pre>
+        <div class="out">Parse error: syntax error, unexpected token "echo"
+DivisionByZeroError: Division by zero
+1003</div>
+        <ul>
+          <li>El último es un error lógico: el punto <code>.</code> unió los números como texto en vez de multiplicarlos (debía ser <code>*</code>, 300).</li>
+          <li>Usa <code>echo</code> o <code>var_dump()</code> para ver valores y prueba casos normales, límite e inválidos.</li>
+          <li>Un <code>$nombre</code> sin definir muestra <code>Warning: Undefined variable</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 11</p>
+    <h2>Programas sencillos</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p><b>Programa 1: saludar al usuario</b></p>
+        <pre class="code">$nombre = readline("¿Cómo te llamas? ");
+echo "Hola, " . $nombre;</pre>
+        <p><b>Programa 2: tabla del 3</b></p>
+        <pre class="code">for ($i = 1; $i &lt;= 3; $i++) {
+    echo "3 x $i = " . 3 * $i . "\n";
+}</pre>
+        <div class="out">3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9</div>
+        <div class="idea"><b>Idea clave:</b> con entrada, decisión y repetición ya puedes hacer programas útiles.</div>
+      </div>
+      <div class="lv lv-i">
+        <p><b>Programa: total con descuento</b> (10% si la compra llega a $1,000)</p>
+        <pre class="code">$precio = (float) readline("Precio: ");
+$cantidad = (int) readline("Cantidad: ");
+$total = $precio * $cantidad;
+if ($total >= 1000) {
+    $total = $total * 0.90;
+}
+echo "Total a pagar: " . $total;</pre>
+        <div class="out">Precio: 1200
+Cantidad: 1
+Total a pagar: 1080</div>
+        <p class="muted">Combina variables, conversión de datos, operadores y un condicional. Pruébalo con valores menores y mayores a 1,000.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Tema 12</p>
+    <h2>Introducción a un lenguaje: PHP</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p><b>PHP</b> es un lenguaje gratuito que se usa mucho para crear sitios web con funciones: formularios, cuentas de usuario, tiendas. Es la base de WordPress.</p>
+        <p><b>Cómo empezar:</b></p>
+        <ol class="steps">
+          <li>Instala un servidor local (XAMPP o Laragon) o usa un editor de PHP en línea.</li>
+          <li>Crea un archivo con extensión <code>.php</code>.</li>
+          <li>Escribe: <code>&lt;?php echo "Hola, mundo"; ?&gt;</code>.</li>
+          <li>Ábrelo desde el servidor y mira el resultado.</li>
+        </ol>
+        <div class="idea"><b>Idea clave:</b> todo el código PHP va dentro de <code>&lt;?php ... ?&gt;</code>. Aprende practicando: escribe, ejecuta y corrige.</div>
+      </div>
+      <div class="lv lv-i">
+        <pre class="code">&lt;?php
+// Esto es un comentario: PHP lo ignora
+$nombre = "Ana";
+echo sqrt(16);
+?&gt;
+&lt;h1&gt;Hola, &lt;?php echo $nombre; ?&gt;&lt;/h1&gt;</pre>
+        <div class="out">4
+Hola, Ana   (como título en la página)</div>
+        <ul>
+          <li><code>//</code> o <code>#</code> inician un <b>comentario</b>: sirve para explicar el código.</li>
+          <li>PHP se ejecuta en el <b>servidor</b>: el navegador recibe solo el HTML resultante.</li>
+          <li>PHP se mezcla con HTML, y los datos de un formulario llegan en <code>$_POST</code>.</li>
+          <li>También corre en la terminal: <code>php archivo.php</code>; ahí se usa <code>readline()</code> para pedir datos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="tag mono">Reto final</p>
+    <h2>Pon en práctica lo aprendido</h2>
+    <div class="levels">
+      <div class="lv lv-b">
+        <h3>● Básico</h3>
+        <p><b>Saludo con decisión:</b> pide el nombre y la edad, y muestra un saludo. Si la edad es 18 o más, agrega "Eres mayor de edad".</p>
+        <ol class="steps"><li>Guarda el nombre en una variable <code>$nombre</code>.</li><li>Guarda la edad (convierte con <code>(int)</code>).</li><li>Muestra el saludo con <code>echo</code>.</li><li>Usa un <code>if</code> para el mensaje extra.</li></ol>
+      </div>
+      <div class="lv lv-i">
+        <p><b>Mini tienda:</b> pide 3 precios con un ciclo, suma el total con una función y aplica 10% de descuento desde $1,000.</p>
+        <table class="tbl">
+          <tr><th>Precios</th><th>Total</th><th>A pagar</th></tr>
+          <tr><td>200, 150, 150</td><td>500</td><td>500</td></tr>
+          <tr><td>500, 300, 200</td><td>1000</td><td>900</td></tr>
+          <tr><td>500, 300, 400</td><td>1200</td><td>1080</td></tr>
+        </table>
+        <p class="muted">Prueba los tres casos para comprobar que tu programa decide bien.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+<nav>
+  <button id="prev">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">Siguiente →</button>
+</nav>
+
+<script>
+  // Resaltado simple de PHP
+  document.querySelectorAll('pre.code').forEach(pre => {
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const kw = new Set(['if','elseif','else','for','foreach','while','as','function','return','echo','true','false','define']);
+    const re = /(\/\/.*|#.*)|("(?:[^"\\]|\\.)*")|(\$\w+)|(\b\d+(?:\.\d+)?\b)|(<\?php|\?>)|([A-Za-z_]\w*)/g;
+    const src = pre.textContent;
+    let out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      if (m[1]) out += '<span class="c">' + esc(m[1]) + '</span>';
+      else if (m[2]) out += '<span class="s">' + esc(m[2]) + '</span>';
+      else if (m[3]) out += esc(m[3]);
+      else if (m[4]) out += '<span class="n">' + m[4] + '</span>';
+      else if (m[5]) out += '<span class="k">' + esc(m[5]) + '</span>';
+      else if (kw.has(m[6])) out += '<span class="k">' + m[6] + '</span>';
+      else out += m[6];
+      last = re.lastIndex;
+    }
+    out += esc(src.slice(last));
+    pre.innerHTML = out;
+  });
+
+  const slides = document.querySelectorAll('.slide');
+  const dotsEl = document.getElementById('dots');
+  const curEl = document.getElementById('cur');
+  document.getElementById('tot').textContent = slides.length;
+  let i = 0;
+  slides.forEach((_, idx) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (idx === 0 ? ' on' : '');
+    dotsEl.appendChild(d);
+  });
+  function show(n){
+    slides[i].classList.remove('active');
+    dotsEl.children[i].classList.remove('on');
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add('active');
+    dotsEl.children[i].classList.add('on');
+    curEl.textContent = i + 1;
+    slides[i].scrollTop = 0;
+  }
+  document.getElementById('next').onclick = () => show(i+1);
+  document.getElementById('prev').onclick = () => show(i-1);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(i+1);
+    if (e.key === 'ArrowLeft') show(i-1);
+  });
+  document.querySelectorAll('.filter button').forEach(b => {
+    b.onclick = () => {
+      document.body.classList.remove('f-b','f-i');
+      if (b.dataset.f) document.body.classList.add(b.dataset.f);
+      document.querySelectorAll('.filter button').forEach(x => x.classList.toggle('on', x === b));
+      slides[i].scrollTop = 0;
+    };
+  });
+</script>
+</body>
+</html>
